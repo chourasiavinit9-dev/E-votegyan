@@ -149,6 +149,11 @@
     background: transparent !important; border: .5px solid var(--border-a) !important;
     border-radius: 6px !important; padding: 3px 8px !important;
   }
+  /* Fix: Hide Google Translate "Rate this translation" feedback bar */
+  .goog-te-banner-frame, .goog-te-banner-frame.skiptranslate { display: none !important; }
+  body { top: 0 !important; }
+  .goog-tooltip, .goog-tooltip:hover { display: none !important; }
+  .goog-text-highlight { background: none !important; box-shadow: none !important; }
   .nav-cta { background: var(--amber); color: var(--ink); font-size: 13px; font-weight: 600; padding: 7px 16px; border-radius: var(--r-xs); transition: background var(--dur); white-space: nowrap; }
   .nav-cta:hover, .nav-cta:focus { background: var(--amber-lt); }
   .burger { display: none; flex-direction: column; gap: 5px; width: 28px; padding: 4px; }
