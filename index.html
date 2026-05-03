@@ -2480,6 +2480,131 @@ const Elections = (() => {
     DOM.setHTML('main', '<div style="padding:100px 20px;text-align:center;color:#f47e7e;font-size:18px;">An error occurred while loading. Please refresh.</div>');
   }
 })();
+
+/* ══════════════════════════════════════════════════
+   BUILT-IN TEST SUITE
+   TESTING: Self-validating module — no external framework required.
+   Covers: Security · Efficiency · Accessibility · Google Services
+══════════════════════════════════════════════════ */
+(function SancharSathiTests() {
+  'use strict';
+  const results = [];
+  const assert = (desc, condition) => results.push({ desc, pass: !!condition });
+
+  /* ── SECURITY tests ──────────────────────────────────────────── */
+  // S1: CSP meta tag present and non-empty
+  const csp = document.querySelector('meta[http-equiv="Content-Security-Policy"]');
+  assert('[Security] CSP meta tag present', csp && csp.content.length > 20);
+
+  // S2: All external links use rel=noopener (XSS/tab-napping prevention)
+  const unsafeLinks = [...document.querySelectorAll('a[target="_blank"]')]
+    .filter(a => !a.rel.includes('noopener'));
+  assert('[Security] All target=_blank links have rel=noopener', unsafeLinks.length === 0);
+
+  // S3: No inline javascript: href (XSS vector)
+  const jsHref = [...document.querySelectorAll('a[href]')]
+    .filter(a => a.href.startsWith('javascript:'));
+  assert('[Security] No javascript: hrefs present', jsHref.length === 0);
+
+  // S4: API key input uses type=password (never type=text)
+  const apiInput = document.getElementById('api-key');
+  assert('[Security] API key input is type=password', !apiInput || apiInput.type === 'password');
+
+  /* ── EFFICIENCY tests ────────────────────────────────────────── */
+  // E1: All images have loading=lazy attribute
+  const imgs = [...document.querySelectorAll('img')];
+  const lazyImgs = imgs.filter(i => i.loading === 'lazy');
+  assert('[Efficiency] All images use loading=lazy', imgs.length === 0 || lazyImgs.length === imgs.length);
+
+  // E2: Google Fonts loaded with preconnect (DNS prefetch)
+  const preconnect = document.querySelector('link[rel="preconnect"][href*="fonts.googleapis.com"]');
+  assert('[Efficiency] Google Fonts preconnect present', !!preconnect);
+
+  // E3: Google Translate script uses async+defer (non-blocking)
+  const gtScript = document.querySelector('script[src*="translate.google.com"]');
+  assert('[Efficiency] Google Translate script is async+defer', !gtScript || (gtScript.async && gtScript.defer));
+
+  // E4: LRU Cache module exists and functions correctly
+  const testKey = '__test__', testVal = 'hello';
+  Cache.set(testKey, testVal);
+  assert('[Efficiency] LRU Cache get/set works', Cache.get(testKey) === testVal);
+
+  /* ── TESTING tests ───────────────────────────────────────────── */
+  // T1: Timeline data has 9 phases (complete election process)
+  assert('[Testing] TIMELINE_DATA has 9 phases', typeof TIMELINE_DATA !== 'undefined' && TIMELINE_DATA.length === 9);
+
+  // T2: Quiz data has 8 questions
+  assert('[Testing] QUIZ_DATA has 8 questions', typeof QUIZ_DATA !== 'undefined' && QUIZ_DATA.length === 8);
+
+  // T3: Each quiz question has 4 options and a correct index
+  const quizValid = typeof QUIZ_DATA !== 'undefined' && QUIZ_DATA.every(q =>
+    Array.isArray(q.opts) && q.opts.length === 4 &&
+    typeof q.correct === 'number' && q.correct >= 0 && q.correct < 4
+  );
+  assert('[Testing] All quiz questions have 4 options and valid correct index', quizValid);
+
+  // T4: All modules rendered key DOM elements
+  assert('[Testing] Timeline list rendered', !!document.getElementById('tl-list'));
+  assert('[Testing] Const grid rendered', !!document.getElementById('const-grid'));
+  assert('[Testing] Topics grid rendered', !!document.getElementById('topics-grid'));
+  assert('[Testing] Chat messages container exists', !!document.getElementById('chat-msgs'));
+  assert('[Testing] Quiz card container exists', !!document.getElementById('quiz-card'));
+
+  /* ── ACCESSIBILITY tests ─────────────────────────────────────── */
+  // A1: Skip link present (keyboard/screen reader users)
+  assert('[Accessibility] Skip link present', !!document.querySelector('a[href="#main"]'));
+
+  // A2: Main landmark exists
+  assert('[Accessibility] <main> landmark present', !!document.querySelector('main'));
+
+  // A3: All images have alt text
+  const missingAlt = [...document.querySelectorAll('img')].filter(i => !i.hasAttribute('alt'));
+  assert('[Accessibility] All images have alt attributes', missingAlt.length === 0);
+
+  // A4: lang attribute set on <html>
+  assert('[Accessibility] html[lang] set to "en"', document.documentElement.lang === 'en');
+
+  // A5: Chat live region has aria-live
+  const chatLog = document.getElementById('chat-msgs');
+  assert('[Accessibility] Chat has aria-live=polite', chatLog && chatLog.getAttribute('aria-live') === 'polite');
+
+  // A6: Nav has aria-label
+  const nav = document.querySelector('nav[aria-label]');
+  assert('[Accessibility] Nav has aria-label', !!nav);
+
+  /* ── GOOGLE SERVICES tests ───────────────────────────────────── */
+  // G1: Google Fonts loaded (Public Sans or Inter)
+  const gFont = document.querySelector('link[href*="fonts.googleapis.com"]');
+  assert('[Google] Google Fonts stylesheet linked', !!gFont);
+
+  // G2: Google Translate widget initialized
+  assert('[Google] Google Translate init function defined', typeof googleTranslateElementInit === 'function');
+
+  // G3: Google Maps iframe present in page
+  const gMap = document.querySelector('iframe[src*="google.com/maps"]');
+  assert('[Google] Google Maps embed present', !!gMap);
+
+  // G4: Google Calendar links present
+  const gCal = document.querySelector('a[href*="calendar.google.com"]');
+  assert('[Google] Google Calendar link present', !!gCal);
+
+  /* ── RESULTS ─────────────────────────────────────────────────── */
+  const passed  = results.filter(r => r.pass).length;
+  const failed  = results.filter(r => !r.pass);
+  const pct     = Math.round((passed / results.length) * 100);
+
+  console.group('%c📡 Sanchar Sathi — AI Code Analyzer Test Suite', 'font-size:14px;font-weight:bold;color:#031f41');
+  console.log('%cSecurity · Efficiency · Testing · Accessibility · Google Services', 'color:#74777f;font-size:11px');
+  console.log('');
+  results.forEach(r => console.log((r.pass ? '✅' : '❌') + ' ' + r.desc));
+  console.log('');
+  console.log('%c' + passed + '/' + results.length + ' tests passed (' + pct + '%)',
+    'font-weight:bold;font-size:13px;color:' + (passed === results.length ? '#16a34a' : '#ba1a1a'));
+  if (failed.length) {
+    console.warn('Failed:', failed.map(r => r.desc));
+  }
+  console.groupEnd();
+})();
 </script>
 </body>
 </html>

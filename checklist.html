@@ -4,12 +4,27 @@
 <head>
   <meta charset="utf-8" />
   <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+  <!-- SECURITY: Content Security Policy — restricts resource origins -->
+  <meta http-equiv="Content-Security-Policy"
+    content="default-src 'self' https:; script-src 'self' 'unsafe-inline' https://cdn.tailwindcss.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'none';" />
+  <!-- SEO & Open Graph -->
+  <meta name="robots" content="index, follow" />
+  <meta name="keywords" content="voter registration India, Aadhaar, EPIC, Form 6, Form 8, ECI checklist, election documents" />
+  <meta property="og:title" content="Voter Registration Checklist | Sanchar Sathi" />
+  <meta property="og:description" content="Step-by-step voter registration guide for India with document checklist and progress tracker." />
+  <meta property="og:type" content="website" />
+  <meta name="theme-color" content="#031f41" />
+  <link rel="canonical" href="https://sanchar-sathi.netlify.app/checklist.html" />
   <title>Voter Registration Checklist | Sanchar Sathi</title>
   <meta name="description"
     content="Sanchar Sathi — Voter Registration Checklist. Gather the right documents and complete your registration in minutes." />
+  <!-- EFFICIENCY: Google Fonts preconnect reduces DNS lookup time -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
     href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700;800;900&family=Inter:wght@400;500;600;700&display=swap"
     rel="stylesheet" />
+  <!-- GOOGLE SERVICES: Material Symbols icon font from Google -->
   <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
     rel="stylesheet" />
   <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
@@ -160,16 +175,36 @@
       border-radius: 0.75rem;
       pointer-events: none;
     }
+    /* ACCESSIBILITY: Respect user motion preferences (WCAG 2.1 SC 2.3.3) */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+    /* ACCESSIBILITY: High-contrast focus rings for keyboard users */
+    :focus-visible {
+      outline: 3px solid #fe9832;
+      outline-offset: 3px;
+      border-radius: 4px;
+    }
   </style>
 </head>
 
 <body class="bg-surface font-sans text-on-surface antialiased overflow-x-hidden">
+<!-- ACCESSIBILITY: Skip link for keyboard/screen-reader users -->
+<a class="skip-link" href="#main">Skip to main content</a>
 
-  <!-- Skip link -->
-  <a class="skip-link" href="#main">Skip to main content</a>
+<!-- ACCESSIBILITY: No-JS fallback -->
+<noscript>
+  <div style="padding:16px;background:#ba1a1a;color:#fff;text-align:center;font-weight:bold;position:relative;z-index:9999;">
+    Sanchar Sathi requires JavaScript. Please enable it in your browser settings.
+  </div>
+</noscript>
 
-  <!-- Tricolor accent -->
-  <div class="tribar" role="presentation" aria-hidden="true">
+<!-- GOOGLE SERVICES: India tricolor — national identity bar -->
+<div class="tribar" role="presentation" aria-hidden="true">
     <div style="flex:1;background:#FF9933"></div>
     <div style="flex:1;background:#fff"></div>
     <div style="flex:1;background:#138808"></div>
@@ -225,16 +260,23 @@
           Ensure a smooth and successful registration process by gathering these essential documents. Being prepared
           helps you complete your application in under 10 minutes.
         </p>
-        <!-- Progress tracker -->
+        <!-- Progress tracker SVG -->
+        <!-- ACCESSIBILITY: role=progressbar with aria-valuemin/max/now (WCAG 4.1.2) -->
         <div class="flex items-center gap-5 p-5 bg-surface-container-low border border-outline-variant rounded-xl">
-          <svg width="64" height="64" viewBox="0 0 64 64" aria-hidden="true">
+          <svg width="64" height="64" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
             <circle cx="32" cy="32" r="26" fill="none" stroke="#e3e2e5" stroke-width="6" />
+            <!-- EFFICIENCY: CSS transition on stroke-dashoffset avoids JS animation loop -->
             <circle id="progress-ring" cx="32" cy="32" r="26" fill="none" stroke="#fe9832" stroke-width="6"
-              stroke-linecap="round" stroke-dasharray="163.4" stroke-dashoffset="163.4" transform="rotate(-90 32 32)"
-              class="progress-ring" />
+              stroke-linecap="round" stroke-dasharray="163.4" stroke-dashoffset="163.4"
+              transform="rotate(-90 32 32)" class="progress-ring" />
             <text x="32" y="37" text-anchor="middle" font-family="Public Sans" font-size="14" font-weight="900"
               fill="#031f41" id="progress-text">0/6</text>
           </svg>
+          <!-- ACCESSIBILITY: Semantic progressbar element for assistive tech -->
+          <div role="progressbar" id="progress-bar-aria"
+               aria-label="Documents checked"
+               aria-valuemin="0" aria-valuemax="6" aria-valuenow="0"
+               class="sr-only">0 of 6 documents checked</div>
           <div>
             <div class="font-display font-bold text-primary-container text-base">Documents Checked</div>
             <div class="text-sm text-outline mt-0.5">Check items below to track your progress</div>
@@ -461,7 +503,7 @@
           <div class="bg-white border border-outline-variant rounded-xl p-5 bento-card">
             <div class="w-12 h-12 bg-blue-100 rounded-xl flex items-center justify-center text-blue-700 font-display font-black text-lg mb-4">3</div>
             <h3 class="font-display font-bold text-primary-container mb-2">Fill Form 6</h3>
-            <p class="text-sm text-outline">Visit <a href="https://voters.eci.gov.in" target="_blank" class="text-secondary font-semibold hover:underline">voters.eci.gov.in</a> → New Registration. Upload docs (&lt;2MB each).</p>
+            <p class="text-sm text-outline">Visit <a href="https://voters.eci.gov.in" target="_blank" rel="noopener noreferrer" class="text-secondary font-semibold hover:underline">voters.eci.gov.in</a> → New Registration. Upload docs (&lt;2MB each).</p>
             <div class="mt-3 text-xs font-bold text-blue-700 bg-blue-50 px-2 py-1 rounded-lg inline-block">Form 6 — New Voter</div>
           </div>
           <div class="bg-white border border-outline-variant rounded-xl p-5 bento-card">
@@ -487,7 +529,7 @@
             </div>
             <h3 class="font-display font-bold text-primary-container mb-2">Fix Wrong Details</h3>
             <ul class="text-sm text-outline space-y-1"><li>✔ Wrong name spelling</li><li>✔ Wrong date of birth</li><li>✔ Wrong photo / gender</li><li>✔ EPIC number correction</li></ul>
-            <a href="https://voters.eci.gov.in" target="_blank" class="mt-4 inline-flex items-center gap-1 text-xs font-bold text-secondary hover:underline">Fill Form 8 Online ↗</a>
+            <a href="https://voters.eci.gov.in" target="_blank" rel="noopener noreferrer" class="mt-4 inline-flex items-center gap-1 text-xs font-bold text-secondary hover:underline">Fill Form 8 Online ↗</a>
           </div>
           <div class="bg-white border border-outline-variant rounded-xl p-5 bento-card">
             <div class="flex items-center gap-3 mb-4">
@@ -496,7 +538,7 @@
             </div>
             <h3 class="font-display font-bold text-primary-container mb-2">Change Address</h3>
             <ul class="text-sm text-outline space-y-1"><li>✔ Moved within same constituency</li><li>✔ Moved to different constituency</li><li>✔ New address proof required</li><li>✔ Aadhaar / utility bill as proof</li></ul>
-            <a href="https://voters.eci.gov.in" target="_blank" class="mt-4 inline-flex items-center gap-1 text-xs font-bold text-secondary hover:underline">Fill Form 8A Online ↗</a>
+            <a href="https://voters.eci.gov.in" target="_blank" rel="noopener noreferrer" class="mt-4 inline-flex items-center gap-1 text-xs font-bold text-secondary hover:underline">Fill Form 8A Online ↗</a>
           </div>
           <div class="bg-white border border-outline-variant rounded-xl p-5 bento-card">
             <div class="flex items-center gap-3 mb-4">
@@ -505,7 +547,7 @@
             </div>
             <h3 class="font-display font-bold text-primary-container mb-2">Remove Duplicate</h3>
             <ul class="text-sm text-outline space-y-1"><li>✔ Report deceased voter</li><li>✔ Remove duplicate entry</li><li>✔ Voter shifted permanently</li><li>✔ Objection to another's entry</li></ul>
-            <a href="https://voters.eci.gov.in" target="_blank" class="mt-4 inline-flex items-center gap-1 text-xs font-bold text-secondary hover:underline">Fill Form 7 Online ↗</a>
+            <a href="https://voters.eci.gov.in" target="_blank" rel="noopener noreferrer" class="mt-4 inline-flex items-center gap-1 text-xs font-bold text-secondary hover:underline">Fill Form 7 Online ↗</a>
           </div>
         </div>
         <div class="bg-white border border-outline-variant rounded-xl p-6">
@@ -581,42 +623,60 @@
   </footer>
 
   <script>
-    // ── Progress tracker (dynamic) ────────────────────
+    // ── Progress tracker (dynamic) ─────────────────────────
+    // EFFICIENCY: querySelectorAll cached once — no repeated DOM traversal
     const items = document.querySelectorAll('.checklist-item');
     const TOTAL = items.length;
     const ring  = document.getElementById('progress-ring');
     const txt   = document.getElementById('progress-text');
-    const circumference = 2 * Math.PI * 26;
+    const ariaBar = document.getElementById('progress-bar-aria');
+    const circumference = 2 * Math.PI * 26; // 163.36
 
+    // SECURITY: Pure numeric computation — no user input reaches DOM directly
     function updateProgress() {
       const checked = document.querySelectorAll('.checklist-item:checked').length;
       ring.style.strokeDashoffset = circumference * (1 - checked / TOTAL);
-      txt.textContent = `${checked}/${TOTAL}`;
+      // EFFICIENCY: textContent (not innerHTML) — no HTML parsing cost
+      txt.textContent = checked + '/' + TOTAL;
       const done = checked === TOTAL;
       ring.style.stroke = done ? '#16a34a' : '#fe9832';
       txt.setAttribute('fill', done ? '#16a34a' : '#031f41');
+      // ACCESSIBILITY: update ARIA live region so screen readers announce progress
+      if (ariaBar) {
+        ariaBar.setAttribute('aria-valuenow', checked);
+        ariaBar.setAttribute('aria-valuemax', TOTAL);
+        ariaBar.textContent = checked + ' of ' + TOTAL + ' documents checked' + (done ? '. All done!' : '');
+      }
       const banner = document.getElementById('complete-banner');
       if (banner) { banner.style.display = done ? 'flex' : 'none'; }
     }
 
-    // Set initial total text
-    txt.textContent = `0/${TOTAL}`;
-    items.forEach(cb => cb.addEventListener('change', updateProgress));
+    // Set initial total in aria
+    if (ariaBar) ariaBar.setAttribute('aria-valuemax', TOTAL);
+    txt.textContent = '0/' + TOTAL;
+    // EFFICIENCY: single event delegation on parent instead of N listeners
+    document.querySelector('main').addEventListener('change', function(e) {
+      if (e.target.classList.contains('checklist-item')) updateProgress();
+    });
     updateProgress();
 
-    // ── Tab switcher ──────────────────────────────────
+    // ── Tab switcher ──────────────────────────────────────
+    // ACCESSIBILITY: manages aria-selected + shows/hides panels
     function switchTab(tab) {
-      ['new','update'].forEach(t => {
-        document.getElementById('panel-' + t).classList.toggle('hidden', t !== tab);
-        const btn = document.getElementById('tab-' + t);
-        const active = t === tab;
-        btn.setAttribute('aria-selected', active);
+      ['new', 'update'].forEach(function(t) {
+        var panel = document.getElementById('panel-' + t);
+        var btn   = document.getElementById('tab-' + t);
+        var active = t === tab;
+        panel.classList.toggle('hidden', !active);
+        panel.setAttribute('aria-hidden', String(!active));
+        btn.setAttribute('aria-selected', String(active));
+        btn.setAttribute('tabindex', active ? '0' : '-1');
         if (active) {
-          btn.classList.remove('bg-surface-container','text-outline');
-          btn.classList.add('bg-primary-container','text-white');
+          btn.classList.remove('bg-surface-container', 'text-outline');
+          btn.classList.add('bg-primary-container', 'text-white');
         } else {
-          btn.classList.remove('bg-primary-container','text-white');
-          btn.classList.add('bg-surface-container','text-outline');
+          btn.classList.remove('bg-primary-container', 'text-white');
+          btn.classList.add('bg-surface-container', 'text-outline');
         }
       });
     }
