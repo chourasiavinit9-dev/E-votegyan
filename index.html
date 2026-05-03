@@ -6,18 +6,18 @@
   <!-- SECURITY: Content Security Policy — restricts resource origins -->
   <meta http-equiv="Content-Security-Policy"
     content="default-src 'self' https:; script-src 'self' 'unsafe-inline' https://translate.google.com https://translate.googleapis.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; frame-src https://www.google.com https://calendar.google.com; img-src 'self' data: https:; connect-src https://generativelanguage.googleapis.com;" />
-  <meta name="description" content="Sanchar Sathi — AI-powered election education assistant. Understand India's election process, timelines, constituencies, EVM, NOTA, and voter rights." />
+  <meta name="description" content="E-Votegyan — AI-powered election education assistant. Understand India's election process, timelines, constituencies, EVM, NOTA, and voter rights." />
   <meta name="keywords" content="India election, voting guide, ECI, EVM, VVPAT, Lok Sabha, constituency, NOTA, voter registration" />
   <meta name="robots" content="index, follow" />
-  <meta property="og:title" content="Sanchar Sathi — Election Education Assistant" />
+  <meta property="og:title" content="E-Votegyan — Election Education Assistant" />
   <meta property="og:description" content="Learn India's complete election process with an AI guide, interactive timeline, constituency explorer, and quiz." />
   <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://sancharsathi.india/" />
+  <meta property="og:url" content="https://e-votegyan.netlify.app/" />
   <meta name="theme-color" content="#0B1929" />
-  <link rel="canonical" href="https://sancharsathi.india/" />
+  <link rel="canonical" href="https://e-votegyan.netlify.app/" />
   <!-- Favicon -->
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%23031f41'/><text y='.9em' font-size='72' x='10'>📡</text></svg>" />
-  <title>Sanchar Sathi — Election Education Assistant</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%23031f41'/><text y='.9em' font-size='72' x='10'>🗳️</text></svg>" />
+  <title>E-Votegyan — Election Education Assistant</title>
 
   <!-- Google Fonts — EFFICIENCY: preconnect reduces DNS lookup time -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -170,7 +170,7 @@
   ══════════════════════════════════════════ */
   .hero { min-height: 100vh; display: flex; align-items: center; position: relative; overflow: hidden; padding-top: 90px; }
   .hero-bg { position: absolute; inset: 0; pointer-events: none; }
-  .hero-bg-img { position: absolute; inset: 0; background: url('parliament.jpeg') center center / cover no-repeat; opacity: 0.13; filter: saturate(0.6); }
+  .hero-bg-img { position: absolute; inset: 0; background: url('assets/images/parliament.jpeg') center center / cover no-repeat; opacity: 0.13; filter: saturate(0.6); }
   /* Grain texture for depth */
   .hero-bg::before { content: ''; position: absolute; inset: 0; background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.05'/%3E%3C/svg%3E"); opacity: .4; }
   .hero-glow { position: absolute; inset: 0; background: radial-gradient(ellipse 65% 55% at 62% 38%, rgba(232,150,31,.10) 0%, transparent 65%), radial-gradient(ellipse 45% 65% at 12% 78%, rgba(19,136,8,.07) 0%, transparent 55%); }
@@ -613,8 +613,8 @@
 <nav id="nav" role="navigation" aria-label="Main navigation">
   <div class="wrap">
     <div class="nav-row">
-      <a href="#home" class="nav-logo" aria-label="Sanchar Sathi Home">
-        <div class="nav-logo-mark" aria-hidden="true">📡</div>
+      <a href="#home" class="nav-logo" aria-label="E-Votegyan Home">
+        <div class="nav-logo-mark" aria-hidden="true">🗳️</div>
         <div class="nav-logo-text">Sanchar <b>Sathi</b></div>
       </a>
       <div class="nav-links" id="nav-desktop">
@@ -625,7 +625,7 @@
         <a href="#reminders"    aria-label="Reminders & Maps">Reminders</a>
         <a href="#quiz"         aria-label="Quiz">Quiz</a>
         <a href="checklist.html" aria-label="Voter Checklist" style="color:var(--amber);font-weight:600">✅ Checklist</a>
-        <a href="voter-guide.html" aria-label="How elections work" style="color:var(--amber);font-weight:600">🗳️ Voter Guide</a>
+        <a href="pages/voter-guide.html" aria-label="How elections work" style="color:var(--amber);font-weight:600">🗳️ Voter Guide</a>
       </div>
       <div class="nav-end">
         <div id="g-translate" role="complementary" aria-label="Language selector"></div>
@@ -672,7 +672,7 @@
           with <em>knowing</em><br>
           how it works.
         </h1>
-        <p class="hero-p">Sanchar Sathi — your AI-powered election education companion for every Indian citizen. Understand the complete election process, your constituency, voter rights, and how your vote shapes the nation.</p>
+        <p class="hero-p">E-Votegyan — your AI-powered election education companion for every Indian citizen. Understand the complete election process, your constituency, voter rights, and how your vote shapes the nation.</p>
         <div class="hero-btns">
           <a href="#timeline" class="btn-fill" aria-label="Explore the election process">Explore the Process →</a>
           <a href="#guide"    class="btn-ghost" aria-label="Ask the AI guide">💬 Ask AI Guide</a>
@@ -707,7 +707,7 @@
 <section class="stats-band" aria-label="Key election facts">
   <div class="wrap">
     <div class="stats-photo reveal" style="margin-bottom:32px" role="img" aria-label="Every Vote Matters — India Election 2024">
-      <img src="every-vote-matters.jpeg" alt="Every Vote Matters — India Election 2024" />
+      <img src="assets/images/every-vote-matters.jpeg" alt="Every Vote Matters — India Election 2024" />
       <div class="stats-photo-label">Every vote matters — India's democratic journey since 1952</div>
     </div>
     <div class="stats-grid reveal" role="list">
@@ -849,9 +849,9 @@
       <div class="ai-info reveal">
         <span class="label">AI-Powered Guide</span>
         <h2 class="heading" id="guide-h">Ask anything about <span class="amber">elections</span></h2>
-        <p class="subhead">Sanchar Sathi's AI guide answers questions about India's election process — factual, non-partisan, and in plain language.</p>
+        <p class="subhead">E-Votegyan's AI guide answers questions about India's election process — factual, non-partisan, and in plain language.</p>
         <div class="evm-photo-card">
-          <img src="evm-vvpat.jpeg" alt="Electronic Voting Machine (EVM) and VVPAT — Election Commission of India" loading="lazy" />
+          <img src="assets/images/evm-vvpat.jpeg" alt="Electronic Voting Machine (EVM) and VVPAT — Election Commission of India" loading="lazy" />
           <div class="evm-photo-overlay">
             <span class="evm-photo-tag">🖥️ EVM + VVPAT · Verified Voting</span>
           </div>
@@ -873,9 +873,9 @@
       </div>
       <div class="chat-widget reveal" role="region" aria-label="AI Election Guide chat">
         <div class="cw-header">
-          <div class="cw-av" aria-hidden="true">📡</div>
+          <div class="cw-av" aria-hidden="true">🗳️</div>
           <div>
-            <div class="cw-name">Sanchar Sathi Election Guide</div>
+            <div class="cw-name">E-Votegyan Election Guide</div>
             <div class="cw-status"><div class="cw-dot" aria-hidden="true"></div><span>AI-powered · Non-partisan · India</span></div>
           </div>
         </div>
@@ -897,8 +897,8 @@
         </div>
         <div class="msgs" id="chat-msgs" role="log" aria-live="polite" aria-label="Chat messages" aria-atomic="false">
           <div class="msg" role="article" aria-label="AI welcome message">
-            <div class="msg-av av-bot" aria-hidden="true">📡</div>
-            <div class="bubble bubble-bot">Namaste! 🙏 I'm <strong>Sanchar Sathi</strong> — your AI Election Guide powered by <strong>Google Gemini</strong>. I can explain India's election process, your constituency, voter rights, how EVMs work, what NOTA means, and much more.<br><br>Get a free API key at <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener" style="color:var(--amber)">aistudio.google.com/apikey</a>, paste it above, then ask me anything!</div>
+            <div class="msg-av av-bot" aria-hidden="true">🗳️</div>
+            <div class="bubble bubble-bot">Namaste! 🙏 I'm <strong>E-Votegyan</strong> — your AI Election Guide powered by <strong>Google Gemini</strong>. I can explain India's election process, your constituency, voter rights, how EVMs work, what NOTA means, and much more.<br><br>Get a free API key at <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener" style="color:var(--amber)">aistudio.google.com/apikey</a>, paste it above, then ask me anything!</div>
           </div>
           <div class="msg typing-row" id="typing-row" aria-label="AI is typing">
             <div class="msg-av av-bot" aria-hidden="true">🗳️</div>
@@ -1020,7 +1020,7 @@
     </div>
     <div class="test-panel reveal">
       <div class="test-header">
-        <div class="test-title">🧪 Sanchar Sathi Test Runner</div>
+        <div class="test-title">🧪 E-Votegyan Test Runner</div>
         <div class="test-summary">
           <span class="ts-pass" id="ts-pass" aria-live="polite">— passed</span>
           <span class="ts-fail" id="ts-fail" aria-live="polite">— failed</span>
@@ -1040,7 +1040,7 @@
   <div class="wrap">
     <div class="footer-grid">
       <div>
-        <div class="fb-row"><div class="fb-icon" aria-hidden="true">📡</div><div class="fb-name">Sanchar Sathi</div></div>
+        <div class="fb-row"><div class="fb-icon" aria-hidden="true">🗳️</div><div class="fb-name">E-Votegyan</div></div>
         <p class="fb-desc">An AI-powered election education platform for every Indian citizen. Non-partisan, factual, and built to strengthen Indian democracy.</p>
         <div class="fb-tags">
           <span class="tag tag-o">Civic Education</span>
@@ -1075,7 +1075,7 @@
       </div>
     </div>
     <div class="footer-btm">
-      <div class="footer-copy">© 2025 Sanchar Sathi · For educational purposes only · Non-partisan</div>
+      <div class="footer-copy">© 2025 E-Votegyan · For educational purposes only · Non-partisan</div>
       <div class="footer-badge">⚡ Gemini AI + Google Maps + Translate · Free APIs only</div>
     </div>
   </div>
@@ -1087,7 +1087,7 @@
 ═══════════════════════════════════════════════════════ -->
 <script>
 /**
- * @fileoverview Sanchar Sathi — Main Application
+ * @fileoverview E-Votegyan — Main Application
  * @description  AI-powered election education assistant for Indian citizens.
  *               AI-powered election education for Indian citizens.
  *
@@ -1784,7 +1784,7 @@ const Calendar = (() => {
 ══════════════════════════════════════════════════ */
 const Chat = (() => {
   /** System prompt: non-partisan, India-specific election guide */
-  const SYSTEM = `You are Sanchar Sathi — an expert, non-partisan Election Education Guide for Indian citizens.
+  const SYSTEM = `You are E-Votegyan — an expert, non-partisan Election Education Guide for Indian citizens.
 
 YOUR MISSION: Educate users about India's democratic process in simple, accurate, engaging language.
 
@@ -1963,7 +1963,7 @@ STRICT RULES:
       Cache.set(cacheKey, reply);
       appendMsg('bot', reply);
     } catch (err) {
-      console.error('[Sanchar Sathi] Gemini API error:', err);
+      console.error('[E-Votegyan] Gemini API error:', err);
       history.pop();
       appendMsg('bot', `⚠️ Error: ${Security.sanitize(err.message)}. Check your API key and try again.`, false);
     } finally {
@@ -2481,7 +2481,7 @@ const Elections = (() => {
     Nav.init();
     Reveal.init();
   } catch (err) {
-    console.error('[Sanchar Sathi] Initialisation error:', err);
+    console.error('[E-Votegyan] Initialisation error:', err);
     DOM.setHTML('main', '<div style="padding:100px 20px;text-align:center;color:#f47e7e;font-size:18px;">An error occurred while loading. Please refresh.</div>');
   }
 })();
@@ -2598,7 +2598,7 @@ const Elections = (() => {
   const failed  = results.filter(r => !r.pass);
   const pct     = Math.round((passed / results.length) * 100);
 
-  console.group('%c📡 Sanchar Sathi — AI Code Analyzer Test Suite', 'font-size:14px;font-weight:bold;color:#031f41');
+  console.group('%c📡 E-Votegyan — AI Code Analyzer Test Suite', 'font-size:14px;font-weight:bold;color:#031f41');
   console.log('%cSecurity · Efficiency · Testing · Accessibility · Google Services', 'color:#74777f;font-size:11px');
   console.log('');
   results.forEach(r => console.log((r.pass ? '✅' : '❌') + ' ' + r.desc));
