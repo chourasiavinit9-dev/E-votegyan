@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+  <title>Voter Registration Checklist | Sanchar Sathi</title>
+  <meta name="description"
+    content="Sanchar Sathi — Voter Registration Checklist. Gather the right documents and complete your registration in minutes." />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700;800;900&family=Inter:wght@400;500;600;700&display=swap"
+    rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+    rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script>
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "primary": "#000716",
+            "primary-container": "#031f41",
+            "on-primary-container": "#7188af",
+            "secondary": "#8f4e00",
+            "secondary-container": "#fe9832",
+            "on-secondary-fixed": "#2e1500",
+            "on-secondary-container": "#683700",
+            "background": "#faf9fc",
+            "surface": "#faf9fc",
+            "surface-container-low": "#f5f3f6",
+            "surface-container": "#efedf1",
+            "surface-container-high": "#e9e7eb",
+            "on-surface": "#1b1b1e",
+            "on-surface-variant": "#44474e",
+            "surface-variant": "#e3e2e5",
+            "outline": "#74777f",
+            "outline-variant": "#c4c6cf",
+            "error": "#ba1a1a",
+            "on-error": "#ffffff",
+            "inverse-surface": "#303033",
+            "inverse-on-surface": "#f2f0f3",
+          },
+          fontFamily: {
+            "sans": ["Inter", "system-ui", "sans-serif"],
+            "display": ["Public Sans", "system-ui", "sans-serif"],
+          },
+          borderRadius: {
+            DEFAULT: "0.25rem",
+            lg: "0.5rem",
+            xl: "0.75rem",
+            "2xl": "1rem",
+            full: "9999px",
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+      display: inline-block;
+      vertical-align: middle;
+      line-height: 1;
+    }
+
+    .icon-fill {
+      font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+
+    .bento-card {
+      transition: transform 0.22s ease, box-shadow 0.22s ease;
+    }
+
+    .bento-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 28px -10px rgba(3, 31, 65, 0.18);
+    }
+
+    .tribar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      display: flex;
+      z-index: 200;
+      pointer-events: none;
+    }
+
+    .skip-link {
+      position: absolute;
+      top: -120px;
+      left: 16px;
+      z-index: 9999;
+      background: #031f41;
+      color: #fff;
+      padding: 10px 22px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 14px;
+      transition: top .2s;
+    }
+
+    .skip-link:focus {
+      top: 16px;
+    }
+
+    /* Checkbox custom color */
+    input[type="checkbox"]:checked {
+      background-color: #031f41;
+      border-color: #031f41;
+    }
+
+    input[type="checkbox"]:focus {
+      outline: 2px solid #fe9832;
+      outline-offset: 2px;
+    }
+
+    /* Progress tracker */
+    .progress-ring {
+      transition: stroke-dashoffset 0.6s ease;
+    }
+
+    /* Animated entrance */
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(20px)
+      }
+
+      to {
+        opacity: 1;
+        transform: none
+      }
+    }
+
+    .fade-up {
+      animation: fadeUp 0.55s ease both;
+    }
+
+    .fade-up-2 {
+      animation: fadeUp 0.55s 0.1s ease both;
+    }
+
+    .fade-up-3 {
+      animation: fadeUp 0.55s 0.2s ease both;
+    }
+
+    /* Hero image overlay */
+    .hero-img-wrap {
+      position: relative;
+    }
+
+    .hero-img-wrap::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(3, 31, 65, 0.18) 0%, transparent 60%);
+      border-radius: 0.75rem;
+      pointer-events: none;
+    }
+  </style>
+</head>
+
+<body class="bg-surface font-sans text-on-surface antialiased overflow-x-hidden">
+
+  <!-- Skip link -->
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <!-- Tricolor accent -->
+  <div class="tribar" role="presentation" aria-hidden="true">
+    <div style="flex:1;background:#FF9933"></div>
+    <div style="flex:1;background:#fff"></div>
+    <div style="flex:1;background:#138808"></div>
+  </div>
+
+  <!-- ═══ NAVBAR ═══ -->
+  <header class="bg-white/95 backdrop-blur-xl border-b border-outline-variant sticky top-[3px] z-50 shadow-sm">
+    <nav class="max-w-7xl mx-auto px-6 py-3 flex items-center justify-between gap-4" aria-label="Main navigation">
+      <a href="index.html" class="flex items-center gap-2 group" aria-label="Sanchar Sathi — Home">
+        <div
+          class="w-9 h-9 bg-primary-container rounded-lg flex items-center justify-center text-white text-lg flex-shrink-0">
+          📡</div>
+        <span class="font-display font-black text-xl text-primary-container tracking-tight">Sanchar <span
+            style="color:#fe9832">Sathi</span></span>
+      </a>
+      <div class="hidden md:flex items-center gap-8 font-display font-semibold text-sm tracking-tight">
+        <a href="index.html#home" class="text-outline hover:text-primary-container transition-colors py-1">Home</a>
+        <a href="index.html#timeline"
+          class="text-outline hover:text-primary-container transition-colors py-1">Timeline</a>
+        <a href="index.html#guide" class="text-outline hover:text-primary-container transition-colors py-1">AI Guide</a>
+        <a href="checklist.html" class="text-primary-container border-b-2 border-primary-container pb-1">Checklist</a>
+        <a href="index.html#quiz" class="text-outline hover:text-primary-container transition-colors py-1">Quiz</a>
+      </div>
+      <div class="flex items-center gap-3">
+        <button
+          class="material-symbols-outlined text-outline hover:bg-surface-container p-2 rounded-full transition-colors"
+          aria-label="Notifications">notifications</button>
+        <button
+          class="material-symbols-outlined text-outline hover:bg-surface-container p-2 rounded-full transition-colors"
+          aria-label="Account">account_circle</button>
+        <a href="https://voters.eci.gov.in" target="_blank" rel="noopener noreferrer"
+          class="bg-primary-container text-white text-sm font-bold px-5 py-2 rounded-lg hover:opacity-90 transition-opacity whitespace-nowrap">
+          Register to Vote ↗
+        </a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main" class="max-w-7xl mx-auto px-6 py-14">
+
+    <!-- ═══ HERO ═══ -->
+    <section class="flex flex-col md:flex-row items-center gap-12 mb-16" aria-labelledby="hero-h">
+      <div class="flex-1 space-y-6 fade-up">
+        <div
+          class="inline-flex items-center gap-2 px-3 py-1.5 bg-secondary-container/20 border border-secondary-container/40 text-secondary rounded-full text-xs font-bold uppercase tracking-widest">
+          <span class="material-symbols-outlined text-base icon-fill" style="color:#fe9832">task_alt</span>
+          Preparation Guide
+        </div>
+        <h1 id="hero-h" class="font-display font-black text-5xl text-primary-container leading-tight">
+          Your Voter<br>Registration<br><span style="color:#fe9832">Checklist</span>
+        </h1>
+        <p class="text-outline text-lg leading-relaxed max-w-xl">
+          Ensure a smooth and successful registration process by gathering these essential documents. Being prepared
+          helps you complete your application in under 10 minutes.
+        </p>
+        <!-- Progress tracker -->
+        <div class="flex items-center gap-5 p-5 bg-surface-container-low border border-outline-variant rounded-xl">
+          <svg width="64" height="64" viewBox="0 0 64 64" aria-hidden="true">
+            <circle cx="32" cy="32" r="26" fill="none" stroke="#e3e2e5" stroke-width="6" />
+            <circle id="progress-ring" cx="32" cy="32" r="26" fill="none" stroke="#fe9832" stroke-width="6"
+              stroke-linecap="round" stroke-dasharray="163.4" stroke-dashoffset="163.4" transform="rotate(-90 32 32)"
+              class="progress-ring" />
+            <text x="32" y="37" text-anchor="middle" font-family="Public Sans" font-size="14" font-weight="900"
+              fill="#031f41" id="progress-text">0/6</text>
+          </svg>
+          <div>
+            <div class="font-display font-bold text-primary-container text-base">Documents Checked</div>
+            <div class="text-sm text-outline mt-0.5">Check items below to track your progress</div>
+          </div>
+        </div>
+        <div class="flex flex-wrap gap-3 pt-2">
+          <a href="https://voters.eci.gov.in" target="_blank" rel="noopener"
+            class="inline-flex items-center gap-2 bg-primary-container text-white font-bold px-6 py-3 rounded-xl hover:opacity-90 hover:shadow-lg transition-all active:scale-95">
+            Start Registration ↗
+          </a>
+          <a href="https://www.eci.gov.in" target="_blank" rel="noopener"
+            class="inline-flex items-center gap-2 border border-outline-variant text-on-surface font-semibold px-6 py-3 rounded-xl hover:border-primary-container hover:text-primary-container transition-all">
+            📄 Download Form
+          </a>
+        </div>
+      </div>
+
+      <!-- Hero Image -->
+      <div class="flex-1 w-full fade-up-2">
+        <div class="hero-img-wrap w-full h-[420px] rounded-xl overflow-hidden shadow-2xl border border-outline-variant">
+          <img src="parliament.jpeg" alt="India's New Parliament Building — symbol of democracy"
+            class="w-full h-full object-cover object-center"
+            onerror="this.style.background='linear-gradient(135deg,#031f41,#0a3875)';this.alt='';" />
+          <div class="absolute bottom-0 left-0 right-0 p-5 bg-gradient-to-t from-[#031f41] to-transparent">
+            <div class="text-white font-display font-bold text-lg">🏛️ India's Parliament</div>
+            <div class="text-white/70 text-sm">Register. Vote. Shape the future.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══ BENTO GRID ═══ -->
+    <section class="grid grid-cols-12 gap-6 mb-14" aria-label="Document checklist">
+
+      <!-- Identity & Age Proof -->
+      <div class="col-span-12 md:col-span-7 bg-white p-8 rounded-xl border border-outline-variant bento-card fade-up">
+        <div class="flex items-center gap-4 mb-6">
+          <div class="p-3 bg-primary-container text-white rounded-xl">
+            <span class="material-symbols-outlined">badge</span>
+          </div>
+          <div>
+            <h2 class="font-display font-bold text-xl text-primary-container">Identity &amp; Age Proof</h2>
+            <p class="text-xs text-outline mt-0.5">Any one of the following documents</p>
+          </div>
+        </div>
+        <div class="space-y-3">
+          <label
+            class="flex items-start gap-4 p-4 rounded-xl hover:bg-surface-container-low transition-colors cursor-pointer group border border-transparent hover:border-outline-variant"
+            id="lbl-birth">
+            <input type="checkbox"
+              class="mt-0.5 w-5 h-5 rounded border-outline-variant text-primary-container focus:ring-secondary-container checklist-item"
+              aria-label="Birth Certificate" />
+            <div>
+              <span class="font-semibold block text-primary-container group-hover:text-secondary">Birth
+                Certificate</span>
+              <span class="text-sm text-outline">Issued by a recognized municipal authority or government body.</span>
+            </div>
+          </label>
+          <label
+            class="flex items-start gap-4 p-4 rounded-xl hover:bg-surface-container-low transition-colors cursor-pointer group border border-transparent hover:border-outline-variant">
+            <input type="checkbox"
+              class="mt-0.5 w-5 h-5 rounded border-outline-variant text-primary-container focus:ring-secondary-container checklist-item"
+              aria-label="PAN Card or Passport" />
+            <div>
+              <span class="font-semibold block text-primary-container group-hover:text-secondary">PAN Card /
+                Passport</span>
+              <span class="text-sm text-outline">Must be current and valid at the time of application.</span>
+            </div>
+          </label>
+          <label
+            class="flex items-start gap-4 p-4 rounded-xl hover:bg-surface-container-low transition-colors cursor-pointer group border border-transparent hover:border-outline-variant">
+            <input type="checkbox"
+              class="mt-0.5 w-5 h-5 rounded border-outline-variant text-primary-container focus:ring-secondary-container checklist-item"
+              aria-label="Aadhaar Card" />
+            <div>
+              <span class="font-semibold block text-primary-container group-hover:text-secondary">Aadhaar Card</span>
+              <span class="text-sm text-outline">Digital or physical copy accepted for identity verification.</span>
+            </div>
+          </label>
+        </div>
+      </div>
+
+      <!-- Photograph -->
+      <div class="col-span-12 md:col-span-5 bg-white p-8 rounded-xl border border-outline-variant bento-card fade-up-2">
+        <div class="flex items-center gap-4 mb-6">
+          <div class="p-3 bg-primary-container text-white rounded-xl">
+            <span class="material-symbols-outlined">photo_camera</span>
+          </div>
+          <div>
+            <h2 class="font-display font-bold text-xl text-primary-container">Photograph</h2>
+            <p class="text-xs text-outline mt-0.5">Passport-size recent photo</p>
+          </div>
+        </div>
+        <label class="flex items-start gap-3 mb-5 cursor-pointer group">
+          <input type="checkbox"
+            class="mt-1 w-5 h-5 rounded border-outline-variant text-primary-container checklist-item"
+            aria-label="Passport size photograph" />
+          <span class="font-semibold text-primary-container group-hover:text-secondary">Passport-size photo ready</span>
+        </label>
+        <div
+          class="bg-surface-container-low p-5 rounded-xl mb-5 text-center border-2 border-dashed border-outline-variant hover:border-secondary-container transition-colors">
+          <span class="material-symbols-outlined text-4xl text-outline mb-2">add_a_photo</span>
+          <p class="text-xs text-outline font-medium">Standard Passport Size (3.5cm × 4.5cm)</p>
+        </div>
+        <ul class="space-y-3">
+          <li class="flex items-center gap-2 text-sm text-primary-container">
+            <span class="material-symbols-outlined icon-fill text-green-500 text-base">check_circle</span>
+            Recent color photograph
+          </li>
+          <li class="flex items-center gap-2 text-sm text-primary-container">
+            <span class="material-symbols-outlined icon-fill text-green-500 text-base">check_circle</span>
+            White or light-colored background
+          </li>
+          <li class="flex items-center gap-2 text-sm text-primary-container">
+            <span class="material-symbols-outlined icon-fill text-green-500 text-base">check_circle</span>
+            Clear focus, no red-eye or glares
+          </li>
+        </ul>
+      </div>
+
+      <!-- Proof of Address -->
+      <div class="col-span-12 bg-white p-8 rounded-xl border border-outline-variant bento-card fade-up-3">
+        <div class="flex items-center gap-4 mb-7">
+          <div class="p-3 bg-primary-container text-white rounded-xl">
+            <span class="material-symbols-outlined">home_pin</span>
+          </div>
+          <div>
+            <h2 class="font-display font-bold text-xl text-primary-container">Proof of Address <span
+                class="text-outline font-normal text-base">(Any One)</span></h2>
+            <p class="text-xs text-outline mt-0.5">Must show your current residential address</p>
+          </div>
+        </div>
+        <div class="grid md:grid-cols-3 gap-5">
+          <label
+            class="p-5 rounded-xl border border-outline-variant hover:border-primary-container transition-colors cursor-pointer group flex flex-col gap-3 checklist-address">
+            <input type="checkbox" class="w-5 h-5 rounded border-outline-variant text-primary-container checklist-item"
+              aria-label="Utility Bills" />
+            <div class="flex items-center gap-2">
+              <span
+                class="material-symbols-outlined text-outline group-hover:text-primary-container transition-colors">description</span>
+              <span class="font-semibold text-primary-container">Utility Bills</span>
+            </div>
+            <p class="text-sm text-outline">Electricity, water, or telephone bill (not older than 3 months).</p>
+          </label>
+          <label
+            class="p-5 rounded-xl border border-outline-variant hover:border-primary-container transition-colors cursor-pointer group flex flex-col gap-3 checklist-address">
+            <input type="checkbox" class="w-5 h-5 rounded border-outline-variant text-primary-container checklist-item"
+              aria-label="Bank Passbook" />
+            <div class="flex items-center gap-2">
+              <span
+                class="material-symbols-outlined text-outline group-hover:text-primary-container transition-colors">account_balance</span>
+              <span class="font-semibold text-primary-container">Bank Passbook</span>
+            </div>
+            <p class="text-sm text-outline">Nationalized or Scheduled bank passbook with resident address.</p>
+          </label>
+          <label
+            class="p-5 rounded-xl border border-outline-variant hover:border-primary-container transition-colors cursor-pointer group flex flex-col gap-3 checklist-address">
+            <input type="checkbox" class="w-5 h-5 rounded border-outline-variant text-primary-container checklist-item"
+              aria-label="Rent Agreement" />
+            <div class="flex items-center gap-2">
+              <span
+                class="material-symbols-outlined text-outline group-hover:text-primary-container transition-colors">gavel</span>
+              <span class="font-semibold text-primary-container">Rent Agreement</span>
+            </div>
+            <p class="text-sm text-outline">Registered rent or lease agreement of your current residence.</p>
+          </label>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ═══ IMPORTANT NOTE ═══ -->
+    <section class="bg-blue-50 border-l-4 border-primary-container p-6 rounded-r-xl mb-14 flex gap-4 items-start"
+      role="note" aria-label="Important document requirements">
+      <span class="material-symbols-outlined text-primary-container text-2xl mt-0.5 flex-shrink-0">info</span>
+      <div>
+        <h3 class="font-display font-bold text-primary-container mb-1">Important Note</h3>
+        <p class="text-sm text-on-surface-variant leading-relaxed">
+          Ensure all uploaded documents are in <strong>PDF, JPEG, or PNG</strong> format and do not exceed <strong>2MB
+            per file</strong>. Documents must be clearly legible to avoid application rejection. Original documents may
+          be required for in-person verification.
+        </p>
+      </div>
+    </section>
+
+    <!-- ═══ STEPS QUICK GUIDE ═══ -->
+    <section class="mb-14" aria-labelledby="steps-h">
+      <div class="text-center mb-8">
+        <span class="inline-flex items-center gap-2 bg-secondary-container/15 border border-secondary-container/30 text-secondary px-3 py-1 rounded-full text-xs font-bold uppercase tracking-widest mb-3">How it works</span>
+        <h2 id="steps-h" class="font-display font-black text-3xl text-primary-container">Registration <span style="color:#fe9832">Step-by-Step</span></h2>
+      </div>
+
+      <!-- Tab switcher -->
+      <div class="flex gap-3 justify-center mb-8" role="tablist" aria-label="Registration type">
+        <button id="tab-new" onclick="switchTab('new')" role="tab" aria-selected="true" aria-controls="panel-new"
+          class="px-6 py-2.5 rounded-xl font-display font-bold text-sm bg-primary-container text-white transition-all">
+          🆕 New Voter
+        </button>
+        <button id="tab-update" onclick="switchTab('update')" role="tab" aria-selected="false" aria-controls="panel-update"
+          class="px-6 py-2.5 rounded-xl font-display font-bold text-sm bg-surface-container text-outline hover:text-primary-container border border-outline-variant transition-all">
+          ✏️ Update / Correction
+        </button>
+      </div>
+
+      <!-- NEW VOTER PANEL -->
+      <div id="panel-new" role="tabpanel" aria-labelledby="tab-new">
+        <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-5 mb-6">
+          <div class="bg-white border border-outline-variant rounded-xl p-5 bento-card">
+            <div class="w-12 h-12 bg-primary-container rounded-xl flex items-center justify-center text-white font-display font-black text-lg mb-4">1</div>
+            <h3 class="font-display font-bold text-primary-container mb-2">Check Eligibility</h3>
+            <p class="text-sm text-outline">Must be 18+ as of Jan 1 of the registration year. Indian citizen, ordinarily resident at your address.</p>
+            <div class="mt-3 text-xs font-semibold text-secondary bg-secondary-container/10 px-2 py-1 rounded-lg inline-block">Age ≥ 18 years</div>
+          </div>
+          <div class="bg-white border border-outline-variant rounded-xl p-5 bento-card">
+            <div class="w-12 h-12 bg-secondary-container rounded-xl flex items-center justify-center text-on-secondary-fixed font-display font-black text-lg mb-4">2</div>
+            <h3 class="font-display font-bold text-primary-container mb-2">Gather Documents</h3>
+            <ul class="text-sm text-outline space-y-1">
+              <li>✔ Aadhaar / PAN / Passport</li>
+              <li>✔ Birth certificate / School cert</li>
+              <li>✔ Address proof (utility bill etc.)</li>
+              <li>✔ Passport-size photograph</li>
+            </ul>
+          </div>
+          <div class="bg-white border border-outline-variant rounded-xl p-5 bento-card">
+            <div class="w-12 h-12 bg-blue-100 rounded-xl flex items-center justify-center text-blue-700 font-display font-black text-lg mb-4">3</div>
+            <h3 class="font-display font-bold text-primary-container mb-2">Fill Form 6</h3>
+            <p class="text-sm text-outline">Visit <a href="https://voters.eci.gov.in" target="_blank" class="text-secondary font-semibold hover:underline">voters.eci.gov.in</a> → New Registration. Upload docs (&lt;2MB each).</p>
+            <div class="mt-3 text-xs font-bold text-blue-700 bg-blue-50 px-2 py-1 rounded-lg inline-block">Form 6 — New Voter</div>
+          </div>
+          <div class="bg-white border border-outline-variant rounded-xl p-5 bento-card">
+            <div class="w-12 h-12 bg-green-100 rounded-xl flex items-center justify-center text-green-700 font-display font-black text-lg mb-4">4</div>
+            <h3 class="font-display font-bold text-primary-container mb-2">Track &amp; Vote</h3>
+            <p class="text-sm text-outline">Track at nvsp.in. BLO verifies. Receive EPIC (Voter ID). Find your booth on polling day.</p>
+            <div class="mt-3 text-xs font-bold text-green-700 bg-green-50 px-2 py-1 rounded-lg inline-block">✅ EPIC in ~30 days</div>
+          </div>
+        </div>
+        <div class="bg-amber-50 border border-amber-200 rounded-xl p-5 flex gap-3 items-start">
+          <span class="text-2xl">💡</span>
+          <p class="text-sm text-amber-800"><strong>Tip for first-time voters:</strong> You can also register offline by submitting Form 6 at your nearest Booth Level Officer (BLO) or Electoral Registration Officer (ERO) office. Call <strong>1950</strong> to find your BLO.</p>
+        </div>
+      </div>
+
+      <!-- UPDATE / CORRECTION PANEL -->
+      <div id="panel-update" class="hidden" role="tabpanel" aria-labelledby="tab-update">
+        <div class="grid md:grid-cols-3 gap-5 mb-6">
+          <div class="bg-white border border-outline-variant rounded-xl p-5 bento-card">
+            <div class="flex items-center gap-3 mb-4">
+              <div class="w-10 h-10 bg-orange-100 rounded-xl flex items-center justify-center text-orange-600 text-xl">📝</div>
+              <div><div class="font-display font-bold text-primary-container text-sm">Form 8</div><div class="text-xs text-outline">Correction of entries</div></div>
+            </div>
+            <h3 class="font-display font-bold text-primary-container mb-2">Fix Wrong Details</h3>
+            <ul class="text-sm text-outline space-y-1"><li>✔ Wrong name spelling</li><li>✔ Wrong date of birth</li><li>✔ Wrong photo / gender</li><li>✔ EPIC number correction</li></ul>
+            <a href="https://voters.eci.gov.in" target="_blank" class="mt-4 inline-flex items-center gap-1 text-xs font-bold text-secondary hover:underline">Fill Form 8 Online ↗</a>
+          </div>
+          <div class="bg-white border border-outline-variant rounded-xl p-5 bento-card">
+            <div class="flex items-center gap-3 mb-4">
+              <div class="w-10 h-10 bg-blue-100 rounded-xl flex items-center justify-center text-blue-600 text-xl">🏠</div>
+              <div><div class="font-display font-bold text-primary-container text-sm">Form 8A</div><div class="text-xs text-outline">Shift of residence</div></div>
+            </div>
+            <h3 class="font-display font-bold text-primary-container mb-2">Change Address</h3>
+            <ul class="text-sm text-outline space-y-1"><li>✔ Moved within same constituency</li><li>✔ Moved to different constituency</li><li>✔ New address proof required</li><li>✔ Aadhaar / utility bill as proof</li></ul>
+            <a href="https://voters.eci.gov.in" target="_blank" class="mt-4 inline-flex items-center gap-1 text-xs font-bold text-secondary hover:underline">Fill Form 8A Online ↗</a>
+          </div>
+          <div class="bg-white border border-outline-variant rounded-xl p-5 bento-card">
+            <div class="flex items-center gap-3 mb-4">
+              <div class="w-10 h-10 bg-red-100 rounded-xl flex items-center justify-center text-red-600 text-xl">🗑️</div>
+              <div><div class="font-display font-bold text-primary-container text-sm">Form 7</div><div class="text-xs text-outline">Deletion of entry</div></div>
+            </div>
+            <h3 class="font-display font-bold text-primary-container mb-2">Remove Duplicate</h3>
+            <ul class="text-sm text-outline space-y-1"><li>✔ Report deceased voter</li><li>✔ Remove duplicate entry</li><li>✔ Voter shifted permanently</li><li>✔ Objection to another's entry</li></ul>
+            <a href="https://voters.eci.gov.in" target="_blank" class="mt-4 inline-flex items-center gap-1 text-xs font-bold text-secondary hover:underline">Fill Form 7 Online ↗</a>
+          </div>
+        </div>
+        <div class="bg-white border border-outline-variant rounded-xl p-6">
+          <h3 class="font-display font-bold text-primary-container mb-5 flex items-center gap-2"><span class="text-xl">🔄</span> How to update your voter details — 3 steps</h3>
+          <div class="flex flex-col md:flex-row gap-4">
+            <div class="flex-1 flex gap-3">
+              <div class="w-8 h-8 bg-primary-container rounded-full flex items-center justify-center text-white text-sm font-bold flex-shrink-0 mt-0.5">1</div>
+              <div><div class="font-semibold text-primary-container text-sm mb-1">Login to NVSP / ECI Portal</div><p class="text-xs text-outline">Go to voters.eci.gov.in. Click <em>Correction in Electoral Roll</em>. Login with your mobile number.</p></div>
+            </div>
+            <div class="w-px bg-outline-variant hidden md:block"></div>
+            <div class="flex-1 flex gap-3">
+              <div class="w-8 h-8 bg-secondary-container rounded-full flex items-center justify-center text-on-secondary-fixed text-sm font-bold flex-shrink-0 mt-0.5">2</div>
+              <div><div class="font-semibold text-primary-container text-sm mb-1">Select the Right Form</div><p class="text-xs text-outline">Choose Form 8 (correction), Form 8A (address), or Form 7 (deletion). Fill all fields and upload docs.</p></div>
+            </div>
+            <div class="w-px bg-outline-variant hidden md:block"></div>
+            <div class="flex-1 flex gap-3">
+              <div class="w-8 h-8 bg-green-100 rounded-full flex items-center justify-center text-green-700 text-sm font-bold flex-shrink-0 mt-0.5">3</div>
+              <div><div class="font-semibold text-primary-container text-sm mb-1">Submit &amp; Track</div><p class="text-xs text-outline">Submit online. Note your reference number. BLO verifies within 30 days. Track at nvsp.in or call 1950.</p></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══ CTA ═══ -->
+    <section class="bg-primary-container rounded-2xl p-12 text-center text-white relative overflow-hidden"
+      aria-labelledby="cta-h">
+      <div class="absolute -top-24 -right-24 w-64 h-64 bg-white/5 rounded-full" aria-hidden="true"></div>
+      <div class="absolute -bottom-12 -left-12 w-48 h-48 bg-white/5 rounded-full" aria-hidden="true"></div>
+      <div class="relative">
+        <div class="text-5xl mb-4">🗳️</div>
+        <h2 id="cta-h" class="font-display font-black text-4xl mb-4">Ready to exercise your right?</h2>
+        <p class="text-white/75 max-w-2xl mx-auto mb-10 text-lg leading-relaxed">
+          Once you have your documents ready, the online registration takes less than 10 minutes. Join millions of
+          citizens in shaping the future of India.
+        </p>
+        <div class="flex flex-col sm:flex-row justify-center gap-4">
+          <a href="https://voters.eci.gov.in" target="_blank" rel="noopener"
+            class="bg-secondary-container text-on-secondary-fixed font-bold px-8 py-4 rounded-xl text-lg hover:brightness-105 hover:shadow-xl transition-all active:scale-95">
+            Start Online Registration ↗
+          </a>
+          <a href="https://www.eci.gov.in/voter-registration" target="_blank" rel="noopener"
+            class="border border-white/30 text-white font-bold px-8 py-4 rounded-xl text-lg hover:bg-white/10 transition-all">
+            📄 Download Offline Form
+          </a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ═══ FOOTER ═══ -->
+  <footer class="bg-gray-50 border-t border-outline-variant mt-0">
+    <div class="max-w-7xl mx-auto px-6 py-12 flex flex-col md:flex-row justify-between items-center gap-8">
+      <div>
+        <div class="flex items-center gap-2 mb-2">
+          <div class="w-8 h-8 bg-primary-container rounded-lg flex items-center justify-center text-white text-sm">📡
+          </div>
+          <span class="font-display font-black text-lg text-primary-container">Sanchar <span
+              style="color:#fe9832">Sathi</span></span>
+        </div>
+        <p class="text-sm text-outline">© 2025 Sanchar Sathi · Non-partisan · For educational purposes</p>
+      </div>
+      <div class="flex flex-wrap justify-center gap-x-8 gap-y-3 text-sm font-display font-semibold">
+        <a href="index.html" class="text-outline hover:text-primary-container transition-colors">Home</a>
+        <a href="index.html#timeline" class="text-outline hover:text-primary-container transition-colors">Timeline</a>
+        <a href="index.html#guide" class="text-outline hover:text-primary-container transition-colors">AI Guide</a>
+        <a href="https://voters.eci.gov.in" target="_blank" rel="noopener"
+          class="text-outline hover:text-primary-container transition-colors">ECI Portal ↗</a>
+        <a href="tel:1950" class="text-outline hover:text-primary-container transition-colors">Helpline: 1950</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // ── Progress tracker (dynamic) ────────────────────
+    const items = document.querySelectorAll('.checklist-item');
+    const TOTAL = items.length;
+    const ring  = document.getElementById('progress-ring');
+    const txt   = document.getElementById('progress-text');
+    const circumference = 2 * Math.PI * 26;
+
+    function updateProgress() {
+      const checked = document.querySelectorAll('.checklist-item:checked').length;
+      ring.style.strokeDashoffset = circumference * (1 - checked / TOTAL);
+      txt.textContent = `${checked}/${TOTAL}`;
+      const done = checked === TOTAL;
+      ring.style.stroke = done ? '#16a34a' : '#fe9832';
+      txt.setAttribute('fill', done ? '#16a34a' : '#031f41');
+      const banner = document.getElementById('complete-banner');
+      if (banner) { banner.style.display = done ? 'flex' : 'none'; }
+    }
+
+    // Set initial total text
+    txt.textContent = `0/${TOTAL}`;
+    items.forEach(cb => cb.addEventListener('change', updateProgress));
+    updateProgress();
+
+    // ── Tab switcher ──────────────────────────────────
+    function switchTab(tab) {
+      ['new','update'].forEach(t => {
+        document.getElementById('panel-' + t).classList.toggle('hidden', t !== tab);
+        const btn = document.getElementById('tab-' + t);
+        const active = t === tab;
+        btn.setAttribute('aria-selected', active);
+        if (active) {
+          btn.classList.remove('bg-surface-container','text-outline');
+          btn.classList.add('bg-primary-container','text-white');
+        } else {
+          btn.classList.remove('bg-primary-container','text-white');
+          btn.classList.add('bg-surface-container','text-outline');
+        }
+      });
+    }
+  </script>
+</body>
+
+</html>

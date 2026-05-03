@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en" class="light">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>How Elections Work | Sanchar Sathi</title>
+<meta name="description" content="Complete guide for new voters — registration, voting day, counting, and results explained step by step."/>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;600;700;800;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script>
+tailwind.config={darkMode:"class",theme:{extend:{colors:{"primary":"#000716","primary-container":"#031f41","on-primary-container":"#7188af","secondary":"#8f4e00","secondary-container":"#fe9832","background":"#faf9fc","surface":"#faf9fc","surface-container-low":"#f5f3f6","surface-container":"#efedf1","surface-container-high":"#e9e7eb","on-surface":"#1b1b1e","on-surface-variant":"#44474e","surface-variant":"#e3e2e5","outline":"#74777f","outline-variant":"#c4c6cf"},fontFamily:{sans:["Inter","system-ui","sans-serif"],display:["Public Sans","system-ui","sans-serif"]}}}};
+</script>
+<style>
+.material-symbols-outlined{font-variation-settings:'FILL' 0,'wght' 400,'GRAD' 0,'opsz' 24;display:inline-block;vertical-align:middle;line-height:1}
+.icon-fill{font-variation-settings:'FILL' 1,'wght' 400,'GRAD' 0,'opsz' 24}
+.tribar{position:fixed;top:0;left:0;right:0;height:3px;display:flex;z-index:200;pointer-events:none}
+.skip-link{position:absolute;top:-120px;left:16px;z-index:9999;background:#031f41;color:#fff;padding:10px 22px;border-radius:8px;font-weight:600;font-size:14px;transition:top .2s}
+.skip-link:focus{top:16px}
+.card{transition:transform .22s ease,box-shadow .22s ease}
+.card:hover{transform:translateY(-3px);box-shadow:0 12px 28px -10px rgba(3,31,65,.18)}
+.flow-arrow{color:#fe9832;font-size:1.5rem;text-align:center;line-height:1;margin:4px 0}
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
+.fade-up{animation:fadeUp .55s ease both}
+.fade-up-2{animation:fadeUp .55s .1s ease both}
+.phase-badge{display:inline-flex;align-items:center;gap:6px;padding:4px 12px;border-radius:9999px;font-size:.7rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body class="bg-surface font-sans text-on-surface antialiased overflow-x-hidden">
+<a class="skip-link" href="#main">Skip to main content</a>
+<div class="tribar" role="presentation" aria-hidden="true">
+  <div style="flex:1;background:#FF9933"></div>
+  <div style="flex:1;background:#fff"></div>
+  <div style="flex:1;background:#138808"></div>
+</div>
+
+<!-- NAV -->
+<header class="bg-white/95 backdrop-blur-xl border-b border-outline-variant sticky top-[3px] z-50 shadow-sm">
+  <nav class="max-w-7xl mx-auto px-6 py-3 flex items-center justify-between gap-4" aria-label="Main navigation">
+    <a href="index.html" class="flex items-center gap-2" aria-label="Sanchar Sathi Home">
+      <div class="w-9 h-9 bg-primary-container rounded-lg flex items-center justify-center text-lg flex-shrink-0">📡</div>
+      <span class="font-display font-black text-xl text-primary-container tracking-tight">Sanchar <span style="color:#fe9832">Sathi</span></span>
+    </a>
+    <div class="hidden md:flex items-center gap-7 font-display font-semibold text-sm">
+      <a href="index.html#timeline" class="text-outline hover:text-primary-container transition-colors">Timeline</a>
+      <a href="index.html#guide" class="text-outline hover:text-primary-container transition-colors">AI Guide</a>
+      <a href="checklist.html" class="text-outline hover:text-primary-container transition-colors">Checklist</a>
+      <a href="voter-guide.html" class="text-primary-container border-b-2 border-primary-container pb-1">Voter Guide</a>
+      <a href="index.html#quiz" class="text-outline hover:text-primary-container transition-colors">Quiz</a>
+    </div>
+    <a href="https://voters.eci.gov.in" target="_blank" rel="noopener"
+       class="bg-primary-container text-white text-sm font-bold px-5 py-2 rounded-lg hover:opacity-90 transition-opacity">
+      Register to Vote ↗
+    </a>
+  </nav>
+</header>
+
+<main id="main" class="max-w-7xl mx-auto px-6 py-14">
+
+  <!-- HERO -->
+  <section class="text-center mb-16 fade-up" aria-labelledby="hero-h">
+    <div class="inline-flex items-center gap-2 px-3 py-1.5 bg-secondary-container/20 border border-secondary-container/40 text-secondary rounded-full text-xs font-bold uppercase tracking-widest mb-5">
+      <span class="material-symbols-outlined text-base icon-fill" style="color:#fe9832">how_to_vote</span>
+      New Voter Guide
+    </div>
+    <h1 id="hero-h" class="font-display font-black text-5xl text-primary-container leading-tight mb-5">
+      How India Conducts<br><span style="color:#fe9832">Elections</span>
+    </h1>
+    <p class="text-outline text-lg max-w-2xl mx-auto leading-relaxed">
+      Your complete journey from first registration to casting your vote — every step explained simply.
+    </p>
+  </section>
+
+  <!-- PHASE CARDS -->
+  <div class="space-y-8 mb-16">
+
+    <!-- PHASE 1 -->
+    <section class="bg-white rounded-2xl border border-outline-variant overflow-hidden card fade-up" aria-labelledby="ph1-h">
+      <div class="bg-primary-container px-8 py-5 flex items-center gap-4">
+        <div class="w-12 h-12 bg-white/10 rounded-xl flex items-center justify-center text-2xl">📋</div>
+        <div>
+          <div class="phase-badge bg-white/20 text-white mb-1">Phase 1</div>
+          <h2 id="ph1-h" class="font-display font-black text-2xl text-white">Register as a Voter</h2>
+        </div>
+      </div>
+      <div class="p-8">
+        <div class="grid md:grid-cols-5 gap-4">
+          <div class="bg-surface-container-low rounded-xl p-5 card text-center">
+            <div class="w-10 h-10 bg-primary-container rounded-full flex items-center justify-center text-white font-black text-sm mx-auto mb-3">1</div>
+            <div class="font-display font-bold text-primary-container text-sm mb-1">Check Eligibility</div>
+            <p class="text-xs text-outline">18+ years, Indian citizen, resident at address</p>
+          </div>
+          <div class="bg-surface-container-low rounded-xl p-5 card text-center">
+            <div class="w-10 h-10 bg-secondary-container rounded-full flex items-center justify-center text-on-secondary-fixed font-black text-sm mx-auto mb-3">2</div>
+            <div class="font-display font-bold text-primary-container text-sm mb-1">Fill Form 6</div>
+            <p class="text-xs text-outline">Visit <a href="https://voters.eci.gov.in" target="_blank" class="text-secondary font-semibold hover:underline">voters.eci.gov.in</a> → New Registration</p>
+          </div>
+          <div class="bg-surface-container-low rounded-xl p-5 card text-center">
+            <div class="w-10 h-10 bg-blue-100 rounded-full flex items-center justify-center text-blue-700 font-black text-sm mx-auto mb-3">3</div>
+            <div class="font-display font-bold text-primary-container text-sm mb-1">Upload Documents</div>
+            <p class="text-xs text-outline">Aadhaar/PAN, address proof, passport photo (&lt;2MB)</p>
+          </div>
+          <div class="bg-surface-container-low rounded-xl p-5 card text-center">
+            <div class="w-10 h-10 bg-purple-100 rounded-full flex items-center justify-center text-purple-700 font-black text-sm mx-auto mb-3">4</div>
+            <div class="font-display font-bold text-primary-container text-sm mb-1">Track Status</div>
+            <p class="text-xs text-outline">BLO verifies your details within ~30 days</p>
+          </div>
+          <div class="bg-green-50 rounded-xl p-5 card text-center border border-green-200">
+            <div class="w-10 h-10 bg-green-100 rounded-full flex items-center justify-center text-green-700 font-black text-sm mx-auto mb-3">✓</div>
+            <div class="font-display font-bold text-green-800 text-sm mb-1">Get EPIC Card</div>
+            <p class="text-xs text-green-700">Voter ID (Electors Photo Identity Card) issued</p>
+          </div>
+        </div>
+        <a href="checklist.html" class="mt-6 inline-flex items-center gap-2 text-sm font-bold text-primary-container hover:text-secondary transition-colors">
+          <span class="material-symbols-outlined text-base">checklist</span>
+          See full document checklist →
+        </a>
+      </div>
+    </section>
+
+    <!-- PHASE 2 -->
+    <section class="bg-white rounded-2xl border border-outline-variant overflow-hidden card fade-up" aria-labelledby="ph2-h">
+      <div class="px-8 py-5 flex items-center gap-4" style="background:linear-gradient(135deg,#0a3875,#031f41)">
+        <div class="w-12 h-12 bg-white/10 rounded-xl flex items-center justify-center text-2xl">🗓️</div>
+        <div>
+          <div class="phase-badge bg-white/20 text-white mb-1">Phase 2</div>
+          <h2 id="ph2-h" class="font-display font-black text-2xl text-white">Before Election Day</h2>
+        </div>
+      </div>
+      <div class="p-8">
+        <div class="grid md:grid-cols-5 gap-4">
+          <div class="flex flex-col items-center text-center p-4 bg-surface-container-low rounded-xl card">
+            <span class="material-symbols-outlined text-3xl text-primary-container mb-2 icon-fill">campaign</span>
+            <div class="font-display font-bold text-primary-container text-sm mb-1">ECI Announces</div>
+            <p class="text-xs text-outline">Model Code of Conduct activates immediately</p>
+          </div>
+          <div class="flex flex-col items-center text-center p-4 bg-surface-container-low rounded-xl card">
+            <span class="material-symbols-outlined text-3xl text-primary-container mb-2 icon-fill">assignment_ind</span>
+            <div class="font-display font-bold text-primary-container text-sm mb-1">Nominations</div>
+            <p class="text-xs text-outline">Candidates file, scrutiny + withdrawal window</p>
+          </div>
+          <div class="flex flex-col items-center text-center p-4 bg-surface-container-low rounded-xl card">
+            <span class="material-symbols-outlined text-3xl text-primary-container mb-2 icon-fill">record_voice_over</span>
+            <div class="font-display font-bold text-primary-container text-sm mb-1">Campaign (3–4 wks)</div>
+            <p class="text-xs text-outline">Parties campaign; campaign silence 48hrs before</p>
+          </div>
+          <div class="flex flex-col items-center text-center p-4 bg-surface-container-low rounded-xl card">
+            <span class="material-symbols-outlined text-3xl text-primary-container mb-2 icon-fill">receipt_long</span>
+            <div class="font-display font-bold text-primary-container text-sm mb-1">Voter Slip Issued</div>
+            <p class="text-xs text-outline">Shows your booth address + serial number</p>
+          </div>
+          <div class="flex flex-col items-center text-center p-4 bg-amber-50 rounded-xl card border border-amber-200">
+            <span class="material-symbols-outlined text-3xl text-amber-600 mb-2 icon-fill">location_on</span>
+            <div class="font-display font-bold text-primary-container text-sm mb-1">Find Your Booth</div>
+            <p class="text-xs text-outline">Search <a href="https://nvsp.in" target="_blank" class="text-secondary font-semibold hover:underline">nvsp.in</a> using your EPIC number</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PHASE 3 -->
+    <section class="bg-white rounded-2xl border border-outline-variant overflow-hidden card fade-up" aria-labelledby="ph3-h">
+      <div class="px-8 py-5 flex items-center gap-4" style="background:linear-gradient(135deg,#166534,#14532d)">
+        <div class="w-12 h-12 bg-white/10 rounded-xl flex items-center justify-center text-2xl">🗳️</div>
+        <div>
+          <div class="phase-badge bg-white/20 text-white mb-1">Phase 3</div>
+          <h2 id="ph3-h" class="font-display font-black text-2xl text-white">On Voting Day</h2>
+        </div>
+      </div>
+      <div class="p-8">
+        <p class="text-sm text-outline mb-6">A step-by-step walkthrough of what happens at the polling booth:</p>
+        <div class="max-w-2xl mx-auto">
+          <div class="space-y-2">
+            <div class="flex items-start gap-4 bg-surface-container-low p-4 rounded-xl">
+              <div class="w-9 h-9 bg-primary-container rounded-full flex items-center justify-center text-white text-sm font-black flex-shrink-0">1</div>
+              <div><div class="font-semibold text-primary-container text-sm">🏫 Go to your polling booth</div><p class="text-xs text-outline mt-0.5">Local school or community hall — address on your voter slip</p></div>
+            </div>
+            <div class="flow-arrow">↓</div>
+            <div class="flex items-start gap-4 bg-surface-container-low p-4 rounded-xl">
+              <div class="w-9 h-9 bg-primary-container rounded-full flex items-center justify-center text-white text-sm font-black flex-shrink-0">2</div>
+              <div><div class="font-semibold text-primary-container text-sm">📋 Show Voter ID</div><p class="text-xs text-outline mt-0.5">EPIC card or any of 12 approved IDs (Aadhaar, PAN, Passport, bank passbook…)</p></div>
+            </div>
+            <div class="flow-arrow">↓</div>
+            <div class="flex items-start gap-4 bg-surface-container-low p-4 rounded-xl">
+              <div class="w-9 h-9 bg-primary-container rounded-full flex items-center justify-center text-white text-sm font-black flex-shrink-0">3</div>
+              <div><div class="font-semibold text-primary-container text-sm">✍️ Sign the electoral roll register</div><p class="text-xs text-outline mt-0.5">Presiding officer marks your name in the register</p></div>
+            </div>
+            <div class="flow-arrow">↓</div>
+            <div class="flex items-start gap-4 bg-blue-50 border border-blue-100 p-4 rounded-xl">
+              <div class="w-9 h-9 bg-blue-600 rounded-full flex items-center justify-center text-white text-sm font-black flex-shrink-0">4</div>
+              <div><div class="font-semibold text-primary-container text-sm">💧 Indelible ink on left index finger</div><p class="text-xs text-outline mt-0.5">Prevents double voting — ink stays for several weeks</p></div>
+            </div>
+            <div class="flow-arrow">↓</div>
+            <div class="flex items-start gap-4 bg-surface-container-low p-4 rounded-xl">
+              <div class="w-9 h-9 bg-primary-container rounded-full flex items-center justify-center text-white text-sm font-black flex-shrink-0">5</div>
+              <div><div class="font-semibold text-primary-container text-sm">🖥️ Enter the private voting compartment</div><p class="text-xs text-outline mt-0.5">EVM ballot unit is inside — no one can see your choice</p></div>
+            </div>
+            <div class="flow-arrow">↓</div>
+            <div class="flex items-start gap-4 bg-amber-50 border border-amber-200 p-4 rounded-xl">
+              <div class="w-9 h-9 bg-secondary-container rounded-full flex items-center justify-center text-on-secondary-fixed text-sm font-black flex-shrink-0">6</div>
+              <div><div class="font-semibold text-primary-container text-sm">🔵 Press button next to your candidate</div><p class="text-xs text-outline mt-0.5">EVM beeps once. NOTA is always at the bottom if you choose None of the Above</p></div>
+            </div>
+            <div class="flow-arrow">↓</div>
+            <div class="flex items-start gap-4 bg-surface-container-low p-4 rounded-xl">
+              <div class="w-9 h-9 bg-primary-container rounded-full flex items-center justify-center text-white text-sm font-black flex-shrink-0">7</div>
+              <div><div class="font-semibold text-primary-container text-sm">🖨️ VVPAT slip prints for 7 seconds</div><p class="text-xs text-outline mt-0.5">Verify your choice on the paper slip — it drops automatically into a sealed box</p></div>
+            </div>
+            <div class="flow-arrow">↓</div>
+            <div class="flex items-start gap-4 bg-green-50 border border-green-200 p-4 rounded-xl">
+              <div class="w-9 h-9 bg-green-600 rounded-full flex items-center justify-center text-white text-sm font-bold flex-shrink-0">✓</div>
+              <div><div class="font-semibold text-green-800 text-sm">✅ Done! Your vote is cast and counted.</div><p class="text-xs text-green-700 mt-0.5">Walk out proudly with your inked finger — you've exercised your democratic right!</p></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PHASE 4 -->
+    <section class="bg-white rounded-2xl border border-outline-variant overflow-hidden card fade-up" aria-labelledby="ph4-h">
+      <div class="px-8 py-5 flex items-center gap-4" style="background:linear-gradient(135deg,#7c2d12,#9a3412)">
+        <div class="w-12 h-12 bg-white/10 rounded-xl flex items-center justify-center text-2xl">📊</div>
+        <div>
+          <div class="phase-badge bg-white/20 text-white mb-1">Phase 4</div>
+          <h2 id="ph4-h" class="font-display font-black text-2xl text-white">After Voting — Results</h2>
+        </div>
+      </div>
+      <div class="p-8">
+        <div class="grid md:grid-cols-4 gap-5">
+          <div class="bg-surface-container-low rounded-xl p-5 card text-center">
+            <span class="material-symbols-outlined text-4xl text-primary-container mb-3 icon-fill">inventory_2</span>
+            <div class="font-display font-bold text-primary-container text-sm mb-1">Counting Day</div>
+            <p class="text-xs text-outline">EVMs opened under supervision; votes counted constituency-wise</p>
+          </div>
+          <div class="bg-surface-container-low rounded-xl p-5 card text-center">
+            <span class="material-symbols-outlined text-4xl text-primary-container mb-3 icon-fill">leaderboard</span>
+            <div class="font-display font-bold text-primary-container text-sm mb-1">FPTP System</div>
+            <p class="text-xs text-outline">Candidate with <strong>most votes wins</strong> — no majority required</p>
+          </div>
+          <div class="bg-surface-container-low rounded-xl p-5 card text-center">
+            <span class="material-symbols-outlined text-4xl text-primary-container mb-3 icon-fill">emoji_events</span>
+            <div class="font-display font-bold text-primary-container text-sm mb-1">Results Declared</div>
+            <p class="text-xs text-outline">Winning candidates announced on ECI website within hours</p>
+          </div>
+          <div class="bg-amber-50 border border-amber-200 rounded-xl p-5 card text-center">
+            <span class="material-symbols-outlined text-4xl text-amber-600 mb-3 icon-fill">account_balance</span>
+            <div class="font-display font-bold text-primary-container text-sm mb-1">Government Forms</div>
+            <p class="text-xs text-outline">Party/alliance with <strong>272+ seats</strong> (Lok Sabha majority) forms govt</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- QUICK FACTS -->
+  <section class="bg-primary-container rounded-2xl p-10 mb-16 relative overflow-hidden" aria-labelledby="facts-h">
+    <div class="absolute -top-16 -right-16 w-56 h-56 bg-white/5 rounded-full" aria-hidden="true"></div>
+    <div class="absolute -bottom-10 -left-10 w-40 h-40 bg-white/5 rounded-full" aria-hidden="true"></div>
+    <div class="relative">
+      <div class="flex items-center gap-3 mb-6">
+        <span class="text-3xl">⚡</span>
+        <h2 id="facts-h" class="font-display font-black text-2xl text-white">Quick Facts for New Voters</h2>
+      </div>
+      <div class="grid md:grid-cols-2 gap-4">
+        <div class="bg-white/10 rounded-xl p-5 flex gap-3 items-start">
+          <span class="text-2xl flex-shrink-0">🪪</span>
+          <div><div class="text-white font-semibold text-sm mb-1">12 Alternative IDs accepted</div><p class="text-white/70 text-xs">Aadhaar, PAN, Passport, Driving Licence, Job card, Bank passbook, Health insurance card, and more — even if you forgot your EPIC card</p></div>
+        </div>
+        <div class="bg-white/10 rounded-xl p-5 flex gap-3 items-start">
+          <span class="text-2xl flex-shrink-0">🔒</span>
+          <div><div class="text-white font-semibold text-sm mb-1">Voting is completely secret</div><p class="text-white/70 text-xs">No one — not the officer, not your family — can see which button you pressed. The EVM records no identity</p></div>
+        </div>
+        <div class="bg-white/10 rounded-xl p-5 flex gap-3 items-start">
+          <span class="text-2xl flex-shrink-0">🚫</span>
+          <div><div class="text-white font-semibold text-sm mb-1">NOTA is always available</div><p class="text-white/70 text-xs">"None of the Above" appears at the bottom of every EVM — a valid vote that is counted separately</p></div>
+        </div>
+        <div class="bg-white/10 rounded-xl p-5 flex gap-3 items-start">
+          <span class="text-2xl flex-shrink-0">📞</span>
+          <div><div class="text-white font-semibold text-sm mb-1">Voter Helpline: <a href="tel:1950" class="text-secondary-container font-black underline">1950</a></div><p class="text-white/70 text-xs">Free helpline for any voting-day issue — booth problems, ID verification, or accessibility needs</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="text-center fade-up-2">
+    <div class="flex flex-col sm:flex-row justify-center gap-4">
+      <a href="checklist.html" class="inline-flex items-center gap-2 bg-primary-container text-white font-bold px-8 py-4 rounded-xl hover:opacity-90 hover:shadow-lg transition-all active:scale-95">
+        <span class="material-symbols-outlined icon-fill">checklist</span>
+        Prepare Your Documents
+      </a>
+      <a href="https://voters.eci.gov.in" target="_blank" rel="noopener" class="inline-flex items-center gap-2 border border-outline-variant text-on-surface font-semibold px-8 py-4 rounded-xl hover:border-primary-container hover:text-primary-container transition-all">
+        Register to Vote ↗
+      </a>
+      <a href="index.html#quiz" class="inline-flex items-center gap-2 border border-outline-variant text-on-surface font-semibold px-8 py-4 rounded-xl hover:border-primary-container hover:text-primary-container transition-all">
+        Test Your Knowledge 🧠
+      </a>
+    </div>
+  </section>
+
+</main>
+
+<footer class="bg-gray-50 border-t border-outline-variant mt-14">
+  <div class="max-w-7xl mx-auto px-6 py-10 flex flex-col md:flex-row justify-between items-center gap-6">
+    <div>
+      <div class="flex items-center gap-2 mb-1">
+        <div class="w-8 h-8 bg-primary-container rounded-lg flex items-center justify-center text-sm">📡</div>
+        <span class="font-display font-black text-lg text-primary-container">Sanchar <span style="color:#fe9832">Sathi</span></span>
+      </div>
+      <p class="text-sm text-outline">© 2025 Sanchar Sathi · Non-partisan · Educational purposes only</p>
+    </div>
+    <div class="flex flex-wrap justify-center gap-x-8 gap-y-3 text-sm font-display font-semibold">
+      <a href="index.html" class="text-outline hover:text-primary-container transition-colors">Home</a>
+      <a href="checklist.html" class="text-outline hover:text-primary-container transition-colors">Checklist</a>
+      <a href="voter-guide.html" class="text-primary-container">Voter Guide</a>
+      <a href="https://voters.eci.gov.in" target="_blank" rel="noopener" class="text-outline hover:text-primary-container transition-colors">ECI Portal ↗</a>
+      <a href="tel:1950" class="text-outline hover:text-primary-container transition-colors">Helpline: 1950</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

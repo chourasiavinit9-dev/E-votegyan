@@ -1,0 +1,28 @@
+# ── macOS ────────────────────────────────────────
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+
+# ── Editors ──────────────────────────────────────
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# ── Node (if ever added) ─────────────────────────
+node_modules/
+npm-debug.log*
+
+# ── Env / secrets ────────────────────────────────
+.env
+.env.local
+*.key
+
+# ── Build artifacts ───────────────────────────────
+dist/
+build/
+
+# ── Logs ─────────────────────────────────────────
+*.log
